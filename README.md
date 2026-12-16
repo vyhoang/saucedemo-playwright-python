@@ -1,6 +1,7 @@
 # SauceDemo E2E Test Automation (Playwright + Python)
 
-![Playwright Tests](https://github.com/vyhoang/saucedemo-playwright-python/actions/workflows/playwright.yml/badge.svg)
+[![Playwright Tests](https://github.com/vyhoang/saucedemo-playwright-python/actions/workflows/playwright.yml/badge.svg)](https://github.com/vyhoang/saucedemo-playwright-python/actions/workflows/playwright.yml)
+
 
 End-to-end QA test automation suite for [SauceDemo](https://www.saucedemo.com/) built with **Python**, **Pytest**, and **Playwright** using the Page Object Model (POM) pattern.
 
@@ -16,7 +17,7 @@ End-to-end QA test automation suite for [SauceDemo](https://www.saucedemo.com/) 
 - **CI/CD & Debugging**: GitHub Actions runs the full suite on every push/PR and uploads Playwright traces and screenshots on failure.
 
 ## Run Locally
-
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -27,3 +28,4 @@ pytest -v
 
 # Run smoke tests in headed mode
 pytest -m smoke --headed
+```
