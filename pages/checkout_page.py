@@ -1,3 +1,4 @@
+import re
 from playwright.sync_api import Locator, Page
 
 class CheckoutPage:
@@ -14,6 +15,9 @@ class CheckoutPage:
         # Step 2: Overview
         self.subtotal_label: Locator = page.get_by_test_id("subtotal-label")
         self.finish_button: Locator = page.get_by_test_id("finish")
+        self.tax_label: Locator = page.get_by_test_id("tax-label")
+        self.total_label: Locator = page.get_by_test_id("total-label")
+
         
         # Step 3: Confirmation
         self.complete_header: Locator = page.get_by_test_id("complete-header")
@@ -29,3 +33,18 @@ class CheckoutPage:
     def finish_order(self) -> None:
         """Click the 'Finish' button to complete the order."""
         self.finish_button.click()
+
+    def get_order_amounts(self) -> tuple[float, float, float]: 
+        """Parse (subtotal, tax, total) floats from the overview labels.""" 
+    
+        def parse_amount(locator: Locator) -> float: 
+            text = locator.inner_text() 
+            match = re.search(r"\$([\d.]+)", text) 
+            assert match is not None, f"Could not parse price from: {text}" 
+            return float(match.group(1))
+
+        return (
+            parse_amount(self.subtotal_label),
+            parse_amount(self.tax_label),
+            parse_amount(self.total_label),
+        )

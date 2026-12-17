@@ -62,3 +62,18 @@ def test_user_can_logout(inventory_page: InventoryPage, login_page: LoginPage) -
     expect(inventory_page.page).to_have_url(re.compile(r"^https://www\.saucedemo\.com/?$"))
     expect(login_page.login_button).to_be_visible()
 
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Known SaucedDemo defect: product sorting is broken for problem user",    
+)
+def test_problem_user_sort_by_price_low_to_high(login_page: LoginPage) -> None:
+    login_page.load()
+    login_page.login("problem_user", "secret_sauce")
+
+    inventory_page = InventoryPage(login_page.page)
+    inventory_page.sort_by("lohi")
+
+    prices = inventory_page.get_prices()
+    assert prices == sorted(prices) 
+    "Products are not sorted by price from low to high for problem user."
