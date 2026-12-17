@@ -30,6 +30,10 @@ def test_complete_end_to_end_purchase(
     # 3. Fill shipping info and verify calculated subtotal
     checkout_page.fill_customer_info("Vy", "Hoang", "12345")
     expect(checkout_page.subtotal_label).to_have_text("Item total: $39.98")
+    subtotal, tax, total = checkout_page.get_order_amounts()
+    assert round(subtotal + tax, 2) == total, (
+        f"Expected subtotal ({subtotal}) + tax ({tax}) to equal total ({total})"
+    )
     
     # 4. Complete order and verify confirmation screen
     checkout_page.finish_order()
