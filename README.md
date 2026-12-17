@@ -30,7 +30,7 @@ End-to-end QA test automation suite for [SauceDemo](https://www.saucedemo.com/) 
 - **Page Object Model**: Clean separation of locators/actions (`pages/`) and assertions (`tests/`).
 - **Custom Test IDs**: Configured `data-test` globally via `playwright.selectors.set_test_id_attribute("data-test")` in `conftest.py`.
 - **Fixture Composition**: Reusable `inventory_page` fixture handles authentication automatically for downstream tests.
-- **Defect Tracking in CI**: Uses `@pytest.mark.xfail(stricti-True)` so known app bugs stay documented without breaking CI--and automatically alert when fixed.
+- **Defect Tracking in CI**: Uses (`@pytest.mark.xfail(strict=True)`) so known app bugs stay documented without breaking CI--and automatically alert when fixed.
 - **CI/CD & Debugging**: GitHub Actions runs the full suite on every push and Pull Request, uploading Playwright traces and screenshots on failure.
 
 ## Run Locally
