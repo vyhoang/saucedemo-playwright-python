@@ -10,6 +10,8 @@ class InventoryPage:
         self.item_prices: Locator = page.get_by_test_id("inventory-item-price")
         self.cart_link: Locator = page.get_by_test_id("shopping-cart-link")
         self.cart_badge: Locator = page.get_by_test_id("shopping-cart-badge")
+        self.menu_button: Locator = page.get_by_role("button", name="Open Menu")
+        self.logout_link: Locator = page.get_by_test_id("logout-sidebar-link")
 
     def add_item_to_cart(self, item_name: str) -> None:
         """Add an item to the shopping cart by its name."""
@@ -32,3 +34,8 @@ class InventoryPage:
     def open_cart(self) -> None:
         """Open the shopping cart page."""
         self.cart_link.click()
+
+    def logout(self) -> None:
+        """Log out of the application."""
+        self.menu_button.click()
+        self.logout_link.click()

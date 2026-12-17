@@ -3,6 +3,7 @@ import re
 import pytest
 from playwright.sync_api import expect
 
+from conftest import login_page
 from pages.login_page import LoginPage
 
 @pytest.mark.smoke
@@ -55,4 +56,15 @@ def test_invalid_login_shows_error(
 
     
     expect(login_page.error_banner).to_have_text(error_message)
-                                                
+
+
+@pytest.mark.login
+def test_unauthenticated_user_cannot_access_inventory(login_page: LoginPage) -> None:
+    """Direct navigation to /inventory.html while logged out should redirect to login."""
+    login_page.page.goto("/inventory.html")
+
+    expect(login_page.page).to_have_url(re.compile(r"^https://www\.saucedemo\.com/?$"))
+    expect(login_page.error_banner).to_be_visible()
+    expect(login_page.error_banner).to_have_text(
+        "Epic sadface: You can only access '/inventory.html' when you are logged in."
+    )
