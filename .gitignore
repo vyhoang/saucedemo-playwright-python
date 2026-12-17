@@ -19,3 +19,7 @@ playwright/.cache/
 .DS_Store
 .vscode/
 .idea/
+
+# Environment & Reports
+.env
+reports/
