@@ -1,10 +1,15 @@
+import os
+
 import pytest
+from dotenv import load_dotenv
 from playwright.sync_api import Page, Playwright
 
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
+
+load_dotenv()  # Load environment variables from .env file
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -38,8 +43,10 @@ def inventory_page(login_page: LoginPage) -> InventoryPage:
     Returns:
         InventoryPage: An instance of the InventoryPage class.
     """
+    username = os.getenv("SAUCE_USERNAME", "standard_user")
+    password = os.getenv("SAUCE_PASSWORD", "secret_sauce")
     login_page.load()
-    login_page.login("standard_user", "secret_sauce")
+    login_page.login(username, password)
     return InventoryPage(login_page.page)
 
 @pytest.fixture
